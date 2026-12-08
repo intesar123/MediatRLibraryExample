@@ -1,0 +1,12 @@
+﻿using MediatrLibTest.Domain.Entities;
+
+namespace MediatrLibTest.Domain.Interfaces
+{
+    public interface IUserRepository
+    {
+        Task<int> AddAsync(User user);
+        Task<User> GetByIdAsync(int id);
+        Task UpdateAsync(User user);
+        Task<IEnumerable<User>> GetUsersAsync();
+    }
+}

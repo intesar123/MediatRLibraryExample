@@ -1,0 +1,23 @@
+@MediatrLibTest_HostAddress = http://localhost:5103
+
+GET {{MediatrLibTest_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{MediatrLibTest_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{MediatrLibTest_HostAddress}}/api/user/CreateUser
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "johndoe@example.com"
+}
+
+###
+
+GET {{MediatrLibTest_HostAddress}}/api/user/GetUserById/1 

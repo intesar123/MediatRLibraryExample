@@ -1,0 +1,27 @@
+﻿using System.Net;
+using MediatR;
+using MediatrLibTest.Domain.Entities;
+using MediatrLibTest.Domain.Interfaces;
+
+namespace MediatrLibTest.Features.Users.Command
+{
+    public record CreateUserCommand(string Name,string Email): IRequest<int>;
+    public class CreateUserHandler : IRequestHandler<CreateUserCommand, int>
+    {
+        private readonly IUserRepository _userRepository;
+
+        public CreateUserHandler(IUserRepository userRepository)
+        {
+            _userRepository = userRepository;
+        }
+        public async Task<int> Handle(CreateUserCommand request, CancellationToken cancellationToken)
+        {
+            var user = new User
+            {
+                Name = request.Name,
+                Email = request.Email
+            };
+            return await _userRepository.AddAsync(user);
+        }
+    }
+}
